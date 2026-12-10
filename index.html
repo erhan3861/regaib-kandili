@@ -4,24 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Regaib Kandiliniz Mübarek Olsun</title>
-<meta name="description" content="Gece, cami avlusu ve yavaş yavaş yanan mahya. Kandil ışığını parmağınla gezdir.">
+<meta name="description" content="Gece, cami avlusu ve yavaş yavaş yanan mahya. Kandil ışığını parmağınla gezdir, mahyaya dokun.">
 <meta property="og:title" content="Regaib Kandiliniz Mübarek Olsun">
-<meta property="og:description" content="Mahya ışıkları yanıyor. Kandil ışığını parmağınla gezdir.">
+<meta property="og:description" content="Mahya ışıkları yanıyor. Kandil ışığını parmağınla gezdir, mahyaya dokun.">
 <meta property="og:image" content="https://erhan3861.github.io/regaib-kandili/poster.jpg">
 <meta name="theme-color" content="#05070c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%;background:#05070c;overflow:hidden;font-family:Montserrat,system-ui,sans-serif;color:#e9dcc0}
-  canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:none}
+  :root{--ink:#efe3c8;--mute:rgba(239,227,200,.66);--gold:#f2b65a;--glass:rgba(8,10,18,.62)}
+  html,body{margin:0;height:100%;background:#05070c;overflow:hidden;font-family:Montserrat,system-ui,sans-serif;color:var(--ink)}
+  canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:crosshair}
   .hint{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);
-    font-size:13px;font-weight:500;letter-spacing:.02em;color:rgba(233,220,192,.72);
-    padding:8px 16px;border-radius:99px;background:rgba(5,7,12,.45);backdrop-filter:blur(6px);
-    transition:opacity 1.2s;pointer-events:none;max-width:86vw;text-align:center;line-height:1.4}
+    font-size:13px;font-weight:500;color:var(--mute);padding:8px 16px;border-radius:99px;background:rgba(5,7,12,.5);
+    backdrop-filter:blur(6px);transition:opacity 1.2s;pointer-events:none;max-width:86vw;text-align:center;line-height:1.4}
   .hint.off{opacity:0}
-  .credit{position:fixed;right:14px;top:max(12px,env(safe-area-inset-top));font-size:12px;font-weight:500;
-    letter-spacing:.03em;color:rgba(233,220,192,.62);pointer-events:none}
+  .credit{position:fixed;left:14px;top:max(12px,env(safe-area-inset-top));font-size:12px;font-weight:500;color:var(--mute);pointer-events:none}
+
+  #panel{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;width:258px;max-height:calc(100vh - 24px);overflow:auto;
+    padding:14px 16px 16px;border-radius:14px;background:var(--glass);backdrop-filter:blur(12px);
+    border:1px solid rgba(242,182,90,.16);font-size:13px;user-select:none;transition:opacity .35s, transform .35s}
+  #panel.closed{opacity:0;transform:translateY(-8px);pointer-events:none}
+  #panel h2{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
+  #panel h2 button{background:none;border:0;color:var(--mute);font:inherit;font-size:18px;cursor:pointer;padding:0 2px;line-height:1}
+  .row{margin-top:11px}
+  .row label{display:flex;justify-content:space-between;color:var(--mute);font-weight:500}
+  .row label b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;margin:6px 0 0;accent-color:var(--gold)}
+  .txt{display:flex;gap:6px;margin-top:6px}
+  .txt input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;
+    color:var(--ink);font:500 13px Montserrat,sans-serif;padding:7px 9px}
+  .txt input:focus{outline:none;border-color:var(--gold)}
+  .btn{background:var(--gold);color:#1a1206;border:0;border-radius:8px;font:800 12px Montserrat,sans-serif;padding:7px 11px;cursor:pointer}
+  .btn:active{transform:translateY(1px)}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
+  .seg button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--mute);border-radius:8px;
+    font:700 12px Montserrat,sans-serif;padding:7px 0;cursor:pointer}
+  .seg button.on{background:rgba(242,182,90,.18);border-color:var(--gold);color:var(--ink)}
+  .chk{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--mute);font-weight:500;cursor:pointer}
+  .chk input{accent-color:var(--gold);width:16px;height:16px}
+  .sep{height:1px;background:rgba(255,255,255,.08);margin:14px 0 2px}
+  #open{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;background:var(--glass);backdrop-filter:blur(12px);
+    border:1px solid rgba(242,182,90,.2);color:var(--gold);border-radius:10px;font:800 12px Montserrat,sans-serif;padding:9px 13px;cursor:pointer;display:none}
   #err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;color:#f3a;font-size:14px;padding:30px;text-align:center}
   #veil{position:fixed;inset:0;background:#05070c;transition:opacity 1.6s ease;pointer-events:none}
   #veil.off{opacity:0}
@@ -29,8 +54,28 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div class="hint" id="hint">Kandil ışığını gezdirmek için dokun ya da imleci oynat</div>
 <div class="credit">Nano Banana 3 · online.ai.dersim</div>
+<div class="hint" id="hint">Kandili gezdirmek için imleci oynat · mahyaya dokun, ışık dalgalansın</div>
+
+<div id="panel">
+  <h2>Mahya ve ışık <button id="close" aria-label="Paneli kapat">×</button></h2>
+  <div class="row">
+    <label>Mahya yazısı</label>
+    <div class="txt"><input id="mtext" maxlength="48" spellcheck="false"><button class="btn" id="relight">Yak</button></div>
+  </div>
+  <div class="row"><label>Mahya parlaklığı <b id="v_mb"></b></label><input id="mb" type="range" min="0" max="2" step="0.01" value="1"></div>
+  <div class="row">
+    <label>Mahya efekti</label>
+    <div class="seg" id="mode"><button data-m="0" class="on">Sabit</button><button data-m="1">Dalga</button><button data-m="2">Işıltı</button></div>
+  </div>
+  <div class="sep"></div>
+  <div class="row"><label>Kandil ışığı <b id="v_lamp"></b></label><input id="lamp" type="range" min="0" max="2" step="0.01" value="1"></div>
+  <div class="row"><label>Cami aydınlatması <b id="v_flood"></b></label><input id="flood" type="range" min="0" max="2" step="0.01" value="1"></div>
+  <div class="row"><label>Sis <b id="v_fog"></b></label><input id="fog" type="range" min="0" max="2" step="0.01" value="1"></div>
+  <div class="row"><label>Islak zemin <b id="v_wet"></b></label><input id="wet" type="range" min="0" max="1.5" step="0.01" value="1"></div>
+  <label class="chk"><input type="checkbox" id="par" checked> Derinlik hareketi</label>
+</div>
+<button id="open">Ayarlar</button>
 <div id="veil"></div>
 <div id="err"></div>
 
@@ -85,20 +130,27 @@ precision highp float;
 in vec2 vUv;
 out vec4 o;
 uniform sampler2D tColor, tAlbedo, tNormal, tDepth, tMetal, tEmissive, tMahya, tShadow;
-uniform vec2  uShadowTexel;
-uniform vec2  uLight;
-uniform float uHeight, uIntensity, uAmbient, uAspect, uTime, uMahyaGlow;
+uniform vec2  uShadowTexel, uLight, uMoon, uPar;
+uniform float uHeight, uIntensity, uAspect, uTime, uMahyaGlow, uFlood, uFog, uWet;
 uniform vec3  uLightColor;
-uniform vec2  uMoon;
-uniform vec4  uBand;        // mahya bandı (uv, y yukarı): x0,y0,x1,y1
+uniform vec4  uBand;
 
 const float DS = 0.35;
 vec3 toLin(vec3 c){ return pow(c, vec3(2.2)); }
 vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }
-float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float vnoise(vec2 p){
+  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+float fbm(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ s += a * vnoise(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; } return s; }
 
 void main(){
+  // derinlik paralaksı: yakın katmanlar imleçle kayar, uzaktakiler sabit
   vec2 uv = vUv;
+  for (int i = 0; i < 3; i++) uv = vUv - uPar * textureLod(tDepth, uv, 2.0).r;
+  uv = clamp(uv, vec2(0.001), vec2(0.999));
+
   float dep   = texture(tDepth, uv).r;
   float metal = texture(tMetal, uv).r;
   vec3 alS    = texture(tAlbedo, uv).rgb;
@@ -106,16 +158,33 @@ void main(){
   vec3 baked  = toLin(texture(tColor, uv).rgb);
   vec3 N = normalize(texture(tNormal, uv).rgb * 2.0 - 1.0);
 
-  // gökyüzü: uzak + mavi; minareler de uzak ama taş rengi, onları ayırır
   float sky = smoothstep(0.03, 0.006, dep) * smoothstep(0.04, 0.14, alS.b - alS.r) * smoothstep(0.35, 0.5, uv.y);
+  vec3 alB = textureLod(tAlbedo, uv, 5.0).rgb;
+  float skyNear = smoothstep(0.03, 0.12, alB.b - alB.r) * smoothstep(0.3, 0.5, uv.y);   // kenar ışık sızması için bulanık gökyüzü
+
+  // gökyüzü: tepede koyu lacivert, ufukta şehir ışığının sıcak pusu
+  float hy = uv.y;
+  vec3 zen = vec3(0.004, 0.008, 0.024);
+  vec3 hor = vec3(0.05, 0.052, 0.07) + vec3(0.045, 0.026, 0.012) * smoothstep(0.8, 0.42, hy);
+  vec3 skyBase = mix(hor, zen, smoothstep(0.42, 1.0, hy));
+  vec3 skyCol = skyBase + baked * vec3(0.05, 0.06, 0.09);
+
+  // bulutlar: yavaş akar, ayın çevresinde aydınlanır
+  vec2 ca = uv * vec2(uAspect, 1.0);
+  float cl = fbm(ca * vec2(1.6, 3.2) + vec2(uTime * 0.012, 0.0));
+  float cloud = smoothstep(0.52, 0.82, cl) * 0.75;
+  float md = length((uv - uMoon) * vec2(uAspect, 1.0));
+  vec3 cloudCol = skyBase * 1.6 + vec3(0.05, 0.06, 0.08) * exp(-md * 5.0);
+  skyCol = mix(skyCol, cloudCol, cloud);
 
   // ıslak avlu + şadırvan çevresinde halkalar
-  float wet = smoothstep(0.78, 0.9, dep) * smoothstep(0.1, 0.2, metal) * smoothstep(0.65, 0.4, metal) * smoothstep(0.3, 0.2, uv.y);
+  float wet = smoothstep(0.78, 0.9, dep) * smoothstep(0.1, 0.2, metal) * smoothstep(0.65, 0.4, metal) * smoothstep(0.3, 0.2, uv.y) * uWet;
   vec2 rc = (uv - vec2(0.5, 0.115)) * vec2(uAspect, uAspect * 3.4);
   float rd = length(rc);
   float ring = sin(rd * 70.0 - uTime * 2.2) * exp(-rd * 2.6) * smoothstep(0.12, 0.22, rd);
-  N = normalize(N + vec3(normalize(rc + 1e-5) * ring * 0.22 * wet, 0.0));
+  N = normalize(N + vec3(normalize(rc + 1e-5) * ring * 0.22 * min(wet, 1.0), 0.0));
 
+  // kandil (nokta ışık)
   vec3 P  = vec3(uv.x * uAspect, uv.y, dep * DS);
   vec3 LP = vec3(uLight.x * uAspect, uLight.y, uHeight);
   vec3 Lv = LP - P;
@@ -124,28 +193,33 @@ void main(){
   vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
   float att = 1.0 / (1.0 + 40.0 * dist * dist) * smoothstep(1.1, 0.0, dist);
   float NdotL = max(dot(N, L), 0.0);
-
   float vis = 0.0;
   for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
     float w = (x == 0 ? 2.0 : 1.0) * (y == 0 ? 2.0 : 1.0);
     vis += texture(tShadow, uv + vec2(x, y) * uShadowTexel * 1.6).r * w;
   }
   vis = mix(1.0, vis / 16.0, 0.85);
-
-  float shin = mix(48.0, 140.0, wet);
+  float shin = mix(48.0, 160.0, min(wet, 1.0));
   float spec = pow(max(dot(N, H), 0.0), shin) * (shin + 8.0) / 25.0;
   vec3 specCol = mix(vec3(0.04), albedo * 1.4 + 0.12, metal);
   float specK = mix(0.06, 1.0, max(metal, wet * 0.8));
-
   vec3 lightC = uLightColor * uIntensity;
   vec3 direct = (albedo * (1.0 - metal * 0.6) * NdotL + specCol * spec * specK * NdotL) * lightC * att * vis;
-  direct *= 1.0 - sky * 0.92;
 
-  // ay ışığı gibi soğuk, düşük ortam
-  vec3 col = mix(albedo, baked, 0.6) * uAmbient * vec3(0.62, 0.78, 1.15);
-  col += albedo * lightC * att * 0.05;
-  col += direct;
-  col = mix(col, baked * vec3(0.16, 0.2, 0.3), sky);
+  // cami aydınlatması: zeminden yukarı vuran sıcak projektörler, tepeye doğru söner
+  vec3 Lf = normalize(vec3(0.0, -0.45, 1.0));
+  float fl = max(dot(N, Lf), 0.0) * 0.75 + 0.25;
+  float rise = mix(0.35, 1.0, smoothstep(0.95, 0.38, uv.y));
+  float far = mix(1.0, 0.1, smoothstep(0.3, 0.7, dep));            // önde avlu revakları karanlıkta kalır
+  vec3 flood = albedo * vec3(1.0, 0.66, 0.36) * fl * rise * far * 0.27 * uFlood;
+  flood += albedo * vec3(1.0, 0.7, 0.4) * pow(max(dot(N, Lf), 0.0), 24.0) * metal * far * 0.8 * uFlood;   // kurşun kubbe ve alemlerde parıltı
+
+  // ay ışığı: soğuk, çok düşük ortam
+  vec3 moonAmb = mix(albedo, baked, 0.35) * vec3(0.03, 0.04, 0.065);
+
+  vec3 col = moonAmb + flood + direct + albedo * lightC * att * 0.04;
+  col += skyBase * 0.6 * skyNear * (1.0 - sky) * (1.0 - smoothstep(0.4, 0.8, dep));   // kenarlara gökyüzü ışığı sızar
+  col = mix(col, skyCol, sky);
 
   // pencereler: yumuşak bloom + hafif titreme
   vec3 em = toLin(texture(tEmissive, uv).rgb);
@@ -156,14 +230,8 @@ void main(){
   float flick = 0.88 + 0.07 * sin(uTime * (5.0 + cell * 4.0) + cell * 40.0) + 0.05 * sin(uTime * 13.0 + cell * 9.0);
   col += (em * 2.4 + bloom * 0.55) * flick;
 
-  // derinlik sisi: uzak pikseller soğuk griye, kandil yakındaysa sis de aydınlanır
-  float d2 = length((uv - uLight) * vec2(uAspect, 1.0));
-  vec3 fogC = vec3(0.035, 0.048, 0.07) + lightC * 0.05 / (1.0 + 9.0 * d2 * d2);
-  float fog = (1.0 - smoothstep(0.0, 0.6, dep)) * 0.42 * (1.0 - sky);
-  col = mix(col, fogC, fog);
-
-  // yıldızlar
-  vec2 sp = uv * vec2(uAspect, 1.0) * 150.0;
+  // yıldızlar (bulut arkasında söner)
+  vec2 sp = ca * 150.0;
   vec2 cid = floor(sp);
   float hs = hash(cid);
   if (hs > 0.975) {
@@ -171,27 +239,43 @@ void main(){
     float r = length(sp - c);
     float tw = 0.55 + 0.45 * sin(uTime * (0.8 + hash(cid + 1.7) * 2.6) + hs * 60.0);
     float mah = texture(tMahya, uv).r;
-    col += vec3(0.75, 0.82, 1.0) * exp(-r * r * 26.0) * tw * (0.25 + 0.75 * fract(hs * 37.0)) * sky * (1.0 - mah) * 0.9;
+    col += vec3(0.75, 0.82, 1.0) * exp(-r * r * 26.0) * tw * (0.25 + 0.75 * fract(hs * 37.0)) * sky * (1.0 - mah) * (1.0 - cloud) * 0.9;
   }
 
-  // hilalin çevresinde yumuşak ışık
-  float md = length((uv - uMoon) * vec2(uAspect, 1.0));
-  col += vec3(0.62, 0.72, 0.95) * (exp(-md * 24.0) * 0.16 + exp(-md * 70.0) * 0.2) * (0.6 + 0.4 * sky);
+  // hilal hâlesi
+  col += vec3(0.62, 0.72, 0.95) * (exp(-md * 24.0) * 0.14 + exp(-md * 70.0) * 0.18) * (0.6 + 0.4 * sky);
+
+  // pus: uzak yapılar ufuk rengine karışır, kandil yaklaşınca aydınlanır
+  float d2 = length((uv - uLight) * vec2(uAspect, 1.0));
+  vec3 hazeC = hor * 1.1 + lightC * 0.05 / (1.0 + 9.0 * d2 * d2);
+  float haze = (1.0 - smoothstep(0.0, 0.6, dep)) * 0.24 * uFog * (1.0 - sky);
+  col = mix(col, hazeC, haze);
+
+  // akan sis: yerde ve kubbelerin arasında yavaşça süzülen katmanlar
+  float m1 = fbm(ca * vec2(2.2, 5.0) + vec2(uTime * 0.035, uTime * 0.004));
+  float m2 = fbm(ca * vec2(1.3, 3.0) - vec2(uTime * 0.02, 0.0) + 4.0);
+  float ground = smoothstep(0.34, 0.04, uv.y);
+  float mid = exp(-pow((uv.y - 0.5) * 6.0, 2.0)) * (1.0 - smoothstep(0.5, 0.8, dep));
+  float mist = (smoothstep(0.35, 0.85, m1) * ground * 0.3 + smoothstep(0.4, 0.9, m2) * mid * 0.24) * uFog;
+  vec3 mistC = hor * 1.1 + lightC * 0.09 / (1.0 + 14.0 * d2 * d2) + vec3(0.06, 0.035, 0.015) * uFlood * mid;
+  col = mix(col, mistC, clamp(mist, 0.0, 0.7));
 
   // yanan mahyanın bandın çevresine verdiği sıcak hale
   vec2 bc = vec2(clamp(uv.x, uBand.x, uBand.z), clamp(uv.y, uBand.y, uBand.w));
   float bd = length((uv - bc) * vec2(uAspect, 1.0));
-  col += vec3(1.0, 0.62, 0.25) * exp(-bd * 22.0) * 0.05 * uMahyaGlow;
+  col += vec3(1.0, 0.62, 0.25) * (exp(-bd * 22.0) * 0.05 + exp(-bd * 6.0) * 0.012) * uMahyaGlow;
 
-  // kandilin kendi parıltısı
-  float g = length((uv - uLight) * vec2(uAspect, 1.0));
+  // kandilin kendi parıltısı (ekran uzayında)
+  float g = length((vUv - uLight - uPar * 0.5) * vec2(uAspect, 1.0));
   col += uLightColor * uIntensity * (0.004 / (g * g * 30.0 + 0.05) + exp(-g * 80.0) * 0.5);
 
-  col = aces(col * 1.2);
+  // ton ve film dokusu
+  col = aces(col * 1.12);
   col = pow(col, vec3(1.0 / 2.2));
+  col = col * 0.97 + vec3(0.006, 0.009, 0.016);
   vec2 q = vUv - 0.5;
-  col *= mix(0.5, 1.0, smoothstep(0.95, 0.25, length(q * vec2(uAspect * 0.8, 1.0))));
-  col += (hash(gl_FragCoord.xy + fract(uTime) * 100.0) - 0.5) * 0.012;
+  col *= mix(0.45, 1.0, smoothstep(0.95, 0.25, length(q * vec2(uAspect * 0.8, 1.0))));
+  col += (hash(gl_FragCoord.xy + fract(uTime * 7.0) * 100.0) - 0.5) * 0.018;
   o = vec4(col, 1.0);
 }
 </script>
@@ -200,28 +284,40 @@ void main(){
 in vec2 aPos;     // görsel uv, y aşağı
 in vec2 aInfo;    // yanma zamanı, rastgele tohum
 uniform vec4 uRect;
-uniform float uTime, uSize, uMirror;
+uniform float uTime, uClock, uSize, uMirror, uBright, uMode, uWet;
+uniform vec3 uPulse;    // x, y (görsel uv, y aşağı), başlangıç saati
+uniform vec2 uPar;
+uniform float uAspect;
 uniform sampler2D tDepth, tMetal;
 out float vB;
 out float vMirror;
+out float vSeed;
+float h1(float n){ return fract(sin(n) * 43758.5453); }
 void main(){
   vec2 p = aPos;
   float a = 1.0;
   if (uMirror > 0.5) {
-    p.y = 0.885 + (0.335 - p.y) * 0.55;                       // ıslak taşta ters, basık yansıma
-    p.x += sin(uTime * 1.3 + p.y * 260.0 + aInfo.y * 6.0) * 0.003;
+    p.y = 0.885 + (0.335 - p.y) * 0.55;
+    p.x += sin(uClock * 1.3 + p.y * 260.0 + aInfo.y * 6.0) * 0.003;
     vec2 tuv = vec2(p.x, 1.0 - p.y);
     float dep = textureLod(tDepth, tuv, 2.0).r, met = textureLod(tMetal, tuv, 2.0).r;
-    a = smoothstep(0.78, 0.9, dep) * smoothstep(0.08, 0.18, met) * smoothstep(0.7, 0.45, met) * 0.09;
+    a = smoothstep(0.78, 0.9, dep) * smoothstep(0.08, 0.18, met) * smoothstep(0.7, 0.45, met) * 0.09 * uWet;
+    p.x += uPar.x * 0.95; p.y -= uPar.y * 0.95;
   }
   float t = uTime - aInfo.x;
   float on = smoothstep(0.0, 0.16, t) + 0.7 * exp(-max(t, 0.0) * 7.0) * step(0.0, t);
-  float tw = 0.9 + 0.1 * sin(uTime * 2.3 + aInfo.y * 50.0);
-  vB = on * tw * a;
+  float fx = 0.9 + 0.1 * sin(uClock * 2.3 + aInfo.y * 50.0);
+  if (uMode > 0.5 && uMode < 1.5) fx = 0.42 + 0.58 * pow(0.5 + 0.5 * sin(uClock * 2.6 - aPos.x * 38.0), 1.6);        // dalga
+  if (uMode > 1.5) { float k = floor(uClock * 9.0); fx = 0.55 + 1.4 * step(0.93, h1(aInfo.y * 91.0 + k)); }             // ışıltı
+  float pt = uClock - uPulse.z;
+  float pd = length((aPos - uPulse.xy) * vec2(uAspect, 1.0));
+  float pulse = pt > 0.0 ? exp(-pow((pd - pt * 0.32) * 45.0, 2.0)) * exp(-pt * 0.9) * 1.8 : 0.0;
+  vB = on * (fx + pulse) * a * uBright;
   vMirror = uMirror;
+  vSeed = aInfo.y;
   vec2 uv = vec2(p.x, 1.0 - p.y);
   gl_Position = vec4(mix(uRect.xy, uRect.zw, uv), 0.0, 1.0);
-  gl_PointSize = vB > 0.001 ? uSize * (uMirror > 0.5 ? 3.2 : 3.0) : 0.0;
+  gl_PointSize = vB > 0.001 ? uSize * (uMirror > 0.5 ? 3.2 : 3.0 * (0.85 + 0.15 * min(vB, 2.0))) : 0.0;
 }
 </script>
 
@@ -229,15 +325,17 @@ void main(){
 precision highp float;
 in float vB;
 in float vMirror;
+in float vSeed;
 uniform vec3 uColor;
 out vec4 o;
 void main(){
   vec2 pc = gl_PointCoord - 0.5;
-  if (vMirror > 0.5) pc.x *= 4.0;                // dikey ışık izi
+  if (vMirror > 0.5) pc.x *= 4.0;
   float r2 = dot(pc, pc);
   float core = exp(-r2 * 260.0) * 2.2;
   float halo = exp(-r2 * 26.0) * 0.32;
-  vec3 c = uColor * (halo + core * 0.7) + vec3(1.0, 0.95, 0.82) * core * 0.6;
+  vec3 tint = mix(uColor, vec3(1.0, 0.8, 0.52), vSeed * 0.35);      // ampuller birebir aynı tonda değil
+  vec3 c = tint * (halo + core * 0.7) + vec3(1.0, 0.95, 0.82) * core * 0.6;
   o = vec4(c * vB, 1.0);
 }
 </script>
@@ -267,10 +365,11 @@ function program(vsId, fsId, uniforms, attribs) {
 }
 const TEX = ['color', 'albedo', 'normal', 'depth', 'metal', 'emissive', 'mahya'];
 const texU = TEX.map(n => 't' + n[0].toUpperCase() + n.slice(1));
-const main = program('vs', 'fs', [...texU, 'tShadow', 'uShadowTexel', 'uLight', 'uHeight', 'uIntensity', 'uAmbient',
-  'uAspect', 'uTime', 'uLightColor', 'uMoon', 'uBand', 'uMahyaGlow', 'uRect'], ['p']);
+const main = program('vs', 'fs', [...texU, 'tShadow', 'uShadowTexel', 'uLight', 'uMoon', 'uPar', 'uHeight', 'uIntensity',
+  'uAspect', 'uTime', 'uMahyaGlow', 'uFlood', 'uFog', 'uWet', 'uLightColor', 'uBand', 'uRect'], ['p']);
 const shad = program('vs', 'fsShadow', ['tDepth', 'uLight', 'uHeight', 'uRect'], ['p']);
-const bulb = program('vsBulb', 'fsBulb', ['uRect', 'uTime', 'uSize', 'uMirror', 'tDepth', 'tMetal', 'uColor'], ['aPos', 'aInfo']);
+const bulb = program('vsBulb', 'fsBulb', ['uRect', 'uTime', 'uClock', 'uSize', 'uMirror', 'uBright', 'uMode', 'uWet', 'uPulse',
+  'uPar', 'uAspect', 'tDepth', 'tMetal', 'uColor'], ['aPos', 'aInfo']);
 
 const quadVao = gl.createVertexArray();
 gl.bindVertexArray(quadVao);
@@ -306,7 +405,6 @@ function loadTex(name, unit) {
   });
 }
 
-// yarım çözünürlüklü gölge tamponu (doku birimi 7)
 let shadowFbo, shadowW = 1, shadowH = 1;
 function makeShadowBuffer() {
   shadowW = Math.round(imgW / 2); shadowH = Math.round(imgH / 2);
@@ -332,21 +430,27 @@ function pixels(img, w) {
   return { d: x.getImageData(0, 0, w, h).data, w, h };
 }
 
-// mahya.png'den bandı bul, yazıyı ampul ızgarasına dök
-let band = { x0: 0.3, y0: 0.2, x1: 0.7, y1: 0.33 }, bulbCount = 0, bulbPitch = 0.004, bulbColor = [1, 0.72, 0.36], sweepEnd = 6;
-const bulbVao = gl.createVertexArray();
-function buildMahya() {
+// ---- mahya: bandı maskeden bul, yazıyı ampul ızgarasına dök
+let band = { x0: 0.3, y0: 0.2, x1: 0.7, y1: 0.33 }, bulbCount = 0, bulbPitch = 0.004, bulbColor = [1, 0.72, 0.36];
+let mahyaT0 = 0;   // yazının yanmaya başladığı saat (sn)
+const bulbVao = gl.createVertexArray(), bulbBuf = gl.createBuffer();
+gl.bindVertexArray(bulbVao);
+gl.bindBuffer(gl.ARRAY_BUFFER, bulbBuf);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 16, 0);
+gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 16, 8);
+gl.bindVertexArray(null);
+
+function measureBand() {
   const M = pixels(images.mahya, 1024);
   const colCount = new Array(M.w).fill(0);
   for (let y = 0; y < M.h; y++) for (let x = 0; x < M.w; x++) if (M.d[(y * M.w + x) * 4] > 127) colCount[x]++;
   const maxC = Math.max(...colCount);
-  let x0 = colCount.findIndex(v => v >= maxC * 0.97), x1 = M.w - 1 - [...colCount].reverse().findIndex(v => v >= maxC * 0.97);
+  const x0 = colCount.findIndex(v => v >= maxC * 0.97), x1 = M.w - 1 - [...colCount].reverse().findIndex(v => v >= maxC * 0.97);
   const mid = (x0 + x1) >> 1;
   let y0 = -1, y1 = -1;
   for (let y = 0; y < M.h; y++) if (M.d[(y * M.w + mid) * 4] > 127) { if (y0 < 0) y0 = y; y1 = y; }
   band = { x0: x0 / M.w, x1: (x1 + 1) / M.w, y0: y0 / M.h, y1: (y1 + 1) / M.h };
 
-  // ampul rengi: emissive haritadaki parlak ışık kaynaklarının ortalaması
   const E = pixels(images.emissive, 512);
   let r = 0, g = 0, b = 0, n = 0;
   for (let i = 0; i < E.d.length; i += 4) {
@@ -354,27 +458,28 @@ function buildMahya() {
     if (l > 150) { r += E.d[i]; g += E.d[i + 1]; b += E.d[i + 2]; n++; }
   }
   if (n) { const m = Math.max(r, g, b); bulbColor = [r / m, g / m * 0.92, b / m * 0.8]; }
+}
 
+function buildMahya(rawText, delay) {
   const aspect = imgW / imgH;
-  const bwImg = (band.x1 - band.x0) * aspect, bhImg = band.y1 - band.y0;   // yükseklik birimi
+  const bwImg = (band.x1 - band.x0) * aspect, bhImg = band.y1 - band.y0;
   const pitch = bhImg / MAHYA_ROWS;
   const rows = MAHYA_ROWS, cols = Math.floor(bwImg / pitch);
   bulbPitch = pitch;
 
-  const text = MAHYA_UPPERCASE ? MAHYA_TEXT.toLocaleUpperCase('tr-TR') : MAHYA_TEXT;
-  const words = text.trim().split(/\s+/);
+  const text = (MAHYA_UPPERCASE ? rawText.toLocaleUpperCase('tr-TR') : rawText).trim() || ' ';
+  const words = text.split(/\s+/);
   const S = 10, c = document.createElement('canvas');
   c.width = cols * S; c.height = rows * S;
   const x = c.getContext('2d', { willReadFrequently: true });
   const FONT = s => `800 ${s}px Montserrat, "Arial Black", "Segoe UI", Arial, sans-serif`;
   x.font = FONT(100);
   const wOf = s => x.measureText(s).width / 100;
-  // 1-3 satır dene, harfleri en büyük çıkaran bölmeyi seç
   let best = null;
   for (let nl = 1; nl <= Math.min(3, words.length); nl++) {
     const lines = splitBalanced(words, nl, wOf);
     const maxW = Math.max(...lines.map(wOf));
-    const f = Math.min((cols - 2) / maxW, (rows - 1) / (nl * 1.22));   // hücre cinsinden font boyu
+    const f = Math.min((cols - 2) / maxW, (rows - 1) / (nl * 1.22));
     if (!best || f > best.f) best = { f, lines };
   }
   x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
@@ -390,17 +495,12 @@ function buildMahya() {
     let s = 0;
     for (let yy = 0; yy < S; yy++) for (let xx = 0; xx < S; xx++) s += T[((cy * S + yy) * c.width + cx * S + xx) * 4 + 3];
     if (s / (S * S * 255) < 0.42) continue;
-    const u = offX + (cx + 0.5) * pitch / aspect, v = offY + (cy + 0.5) * pitch;
-    pts.push(u, v, MAHYA_DELAY + (cx / cols) * MAHYA_SWEEP + Math.random() * 0.06, Math.random());
+    pts.push(offX + (cx + 0.5) * pitch / aspect, offY + (cy + 0.5) * pitch,
+             delay + (cx / cols) * MAHYA_SWEEP + Math.random() * 0.06, Math.random());
   }
   bulbCount = pts.length / 4;
-  sweepEnd = MAHYA_DELAY + MAHYA_SWEEP + 0.3;
-  gl.bindVertexArray(bulbVao);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bindBuffer(gl.ARRAY_BUFFER, bulbBuf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 16, 0);
-  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 16, 8);
-  gl.bindVertexArray(null);
 }
 function splitBalanced(words, n, wOf) {
   if (n === 1) return [words.join(' ')];
@@ -413,7 +513,6 @@ function splitBalanced(words, n, wOf) {
   return best.l;
 }
 
-// ay: color görselinde gökyüzünün en parlak noktası
 let moon = [0.627, 0.827];
 function findMoon() {
   const C = pixels(images.color, 512);
@@ -425,7 +524,30 @@ function findMoon() {
   moon = [(bx + 0.5) / C.w, 1 - (by + 0.5) / C.h];
 }
 
-// yerleşim (contain)
+// ---- panel
+const ctl = { mb: 1, lamp: 1, flood: 1, fog: 1, wet: 1, mode: 0, par: true };
+for (const id of ['mb', 'lamp', 'flood', 'fog', 'wet']) {
+  const el = document.getElementById(id), out = document.getElementById('v_' + id);
+  const upd = () => { ctl[id] = parseFloat(el.value); out.textContent = Math.round(ctl[id] * 100) + '%'; };
+  el.addEventListener('input', upd); upd();
+}
+document.querySelectorAll('#mode button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x === b));
+  ctl.mode = +b.dataset.m;
+}));
+document.getElementById('par').addEventListener('change', e => ctl.par = e.target.checked);
+const mtext = document.getElementById('mtext');
+mtext.value = MAHYA_TEXT;
+const relight = () => { buildMahya(mtext.value, 0.4); mahyaT0 = clock; };
+document.getElementById('relight').addEventListener('click', relight);
+mtext.addEventListener('keydown', e => { if (e.key === 'Enter') { relight(); mtext.blur(); } });
+const panel = document.getElementById('panel'), openB = document.getElementById('open');
+const setPanel = open => { panel.classList.toggle('closed', !open); openB.style.display = open ? 'none' : 'block'; };
+document.getElementById('close').onclick = () => setPanel(false);
+openB.onclick = () => setPanel(true);
+if (innerWidth < 760) setPanel(false);
+
+// ---- yerleşim (contain)
 const rect = { x: 0, y: 0, w: 1, h: 1 };
 let dpr = 1;
 function resize() {
@@ -439,25 +561,31 @@ function resize() {
 }
 addEventListener('resize', resize);
 
-// imleç + atalet + boşta süzülme
-const target = { x: 0.32, y: 0.3 }, light = { x: 0.32, y: 0.3 };
-let lastMove = -1e9, idleFrom = null, moved = false;
+// ---- imleç: kandil, paralaks, mahyaya dokunma
+const target = { x: 0.32, y: 0.3 }, light = { x: 0.32, y: 0.3 }, par = { x: 0, y: 0 };
+let lastMove = -1e9, idleFrom = null, moved = false, clock = 0;
+let pulse = [0.5, 0.25, -100];
 const hint = document.getElementById('hint');
 function setPointer(cx, cy) {
   target.x = (cx - rect.x) / rect.w;
   target.y = 1 - (cy - rect.y) / rect.h;
   lastMove = performance.now(); idleFrom = null;
-  if (!moved) { moved = true; setTimeout(() => hint.classList.add('off'), 1200); }
+  if (!moved) { moved = true; setTimeout(() => hint.classList.add('off'), 2500); }
+}
+function tryPulse(cx, cy) {
+  const u = (cx - rect.x) / rect.w, v = (cy - rect.y) / rect.h;
+  const padY = (band.y1 - band.y0) * 0.4;
+  if (u > band.x0 && u < band.x1 && v > band.y0 - padY && v < band.y1 + padY) pulse = [u, v, clock];
 }
 canvas.addEventListener('pointermove', e => setPointer(e.clientX, e.clientY));
-canvas.addEventListener('pointerdown', e => setPointer(e.clientX, e.clientY));
+canvas.addEventListener('pointerdown', e => { setPointer(e.clientX, e.clientY); tryPulse(e.clientX, e.clientY); });
 canvas.addEventListener('touchmove', e => { const t = e.touches[0]; setPointer(t.clientX, t.clientY); e.preventDefault(); }, { passive: false });
-setTimeout(() => hint.classList.add('off'), 9000);
+setTimeout(() => hint.classList.add('off'), 10000);
 
 let t0 = 0, prev = 0;
 function frame(now) {
   if (!t0) t0 = now;
-  const T = (now - t0) / 1000;
+  clock = (now - t0) / 1000;
   const dt = Math.min(0.05, (now - (prev || now)) / 1000); prev = now;
   const idle = now - lastMove > 3000;
   let tx = target.x, ty = target.y;
@@ -468,12 +596,18 @@ function frame(now) {
     tx += (0.5 + 0.36 * Math.sin(t) - tx) * ease;
     ty += (0.34 + 0.16 * Math.sin(2 * t + 0.6) - ty) * ease;
   }
-  // kritik sönümlü yay: kandil sallanır gibi gecikerek takip eder
   const k = 1 - Math.exp(-dt * (idle ? 1.6 : 6.5));
   light.x += (tx - light.x) * k;
   light.y += (ty - light.y) * k;
-  const lh = 0.42 + 0.012 * Math.sin(T * 1.7);
-  const flame = 3.6 * (0.94 + 0.04 * Math.sin(T * 11.3) + 0.03 * Math.sin(T * 17.9 + 1.3));
+  // kamera: imlece göre hafif kayma + nefes alır gibi yavaş salınım
+  const px = ctl.par ? (light.x - 0.5) * -0.014 + Math.sin(clock * 0.21) * 0.002 : 0;
+  const py = ctl.par ? (light.y - 0.4) * -0.008 + Math.sin(clock * 0.17 + 1.0) * 0.0012 : 0;
+  const kp = 1 - Math.exp(-dt * 2.2);
+  par.x += (px - par.x) * kp; par.y += (py - par.y) * kp;
+
+  const lh = 0.42 + 0.012 * Math.sin(clock * 1.7);
+  const flame = 3.6 * ctl.lamp * (0.94 + 0.04 * Math.sin(clock * 11.3) + 0.03 * Math.sin(clock * 17.9 + 1.3));
+  const mahyaT = clock - mahyaT0;
 
   gl.bindVertexArray(quadVao);
   gl.disable(gl.BLEND);
@@ -495,27 +629,36 @@ function frame(now) {
   gl.useProgram(main.pr);
   gl.uniform4f(main.u.uRect, x0, y0, x1, y1);
   gl.uniform2f(main.u.uLight, light.x, light.y);
+  gl.uniform2f(main.u.uPar, par.x, par.y);
   gl.uniform1f(main.u.uHeight, lh);
   gl.uniform1f(main.u.uIntensity, flame);
-  gl.uniform1f(main.u.uAmbient, 0.045);
   gl.uniform3f(main.u.uLightColor, 1.0, 0.62, 0.3);
   gl.uniform1f(main.u.uAspect, imgW / imgH);
   gl.uniform2f(main.u.uShadowTexel, 1 / shadowW, 1 / shadowH);
-  gl.uniform1f(main.u.uTime, T % 1000);
+  gl.uniform1f(main.u.uTime, clock % 1000);
   gl.uniform2f(main.u.uMoon, moon[0], moon[1]);
   gl.uniform4f(main.u.uBand, band.x0, 1 - band.y1, band.x1, 1 - band.y0);
-  gl.uniform1f(main.u.uMahyaGlow, Math.max(0, Math.min(1, (T - MAHYA_DELAY) / MAHYA_SWEEP)));
+  gl.uniform1f(main.u.uMahyaGlow, Math.max(0, Math.min(1, (mahyaT - MAHYA_DELAY) / MAHYA_SWEEP)) * ctl.mb);
+  gl.uniform1f(main.u.uFlood, ctl.flood);
+  gl.uniform1f(main.u.uFog, ctl.fog);
+  gl.uniform1f(main.u.uWet, ctl.wet);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-  // mahya ampulleri + ıslak taştaki yansımaları (toplamalı)
-  if (bulbCount) {
+  if (bulbCount && ctl.mb > 0) {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);
     gl.useProgram(bulb.pr);
     gl.bindVertexArray(bulbVao);
     gl.uniform4f(bulb.u.uRect, x0, y0, x1, y1);
-    gl.uniform1f(bulb.u.uTime, T);
+    gl.uniform1f(bulb.u.uTime, mahyaT);
+    gl.uniform1f(bulb.u.uClock, clock);
     gl.uniform1f(bulb.u.uSize, Math.max(2, bulbPitch * rect.h * dpr));
+    gl.uniform1f(bulb.u.uBright, ctl.mb);
+    gl.uniform1f(bulb.u.uMode, ctl.mode);
+    gl.uniform1f(bulb.u.uWet, ctl.wet);
+    gl.uniform3f(bulb.u.uPulse, pulse[0], pulse[1], pulse[2]);
+    gl.uniform2f(bulb.u.uPar, par.x, par.y);
+    gl.uniform1f(bulb.u.uAspect, imgW / imgH);
     gl.uniform3fv(bulb.u.uColor, bulbColor);
     gl.uniform1i(bulb.u.tDepth, 3);
     gl.uniform1i(bulb.u.tMetal, 4);
@@ -534,11 +677,13 @@ Promise.all([...TEX.map((n, i) => loadTex(n, i)), fontReady]).then(() => {
   texU.forEach((n, i) => gl.uniform1i(main.u[n], i));
   gl.uniform1i(main.u.tShadow, 7);
   makeShadowBuffer();
-  buildMahya();
+  measureBand();
+  buildMahya(MAHYA_TEXT, MAHYA_DELAY);
   findMoon();
   resize();
   document.getElementById('veil').classList.add('off');
   window.__ready = true;
+  window.__k = { pulseAt: (u, v) => pulse = [u, v, clock], ctl };
   requestAnimationFrame(frame);
 }).catch(n => fail(n + '.webp yüklenemedi. Sayfayı bir sunucudan açın: python -m http.server'));
 })();
